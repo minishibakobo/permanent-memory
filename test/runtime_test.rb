@@ -29,26 +29,30 @@ class RuntimeTest < Test::Unit::TestCase
     path
   end
 
-  # 動いた段を返す。build は compile した時、copy は cache の binary を使った時。
-  def prepare(root: @root, environment: @environment, failing: nil)
+  # 動いた段を返す。build は compile した時だけ動く。
+  def prepare(root: @root, environment: @environment, failing: nil, installing: nil)
     stages = []
     runner = lambda do |variables, *command|
-      stage = command[1] == "picoruby" ? (variables["PICORUBY"] ? :copy : :build) : (command.first == "bundle" ? :plugin : :gems)
+      stage = { %w[bundle install] => :plugin, %w[bundle picoruby] => command[2]&.to_sym }.fetch(command.first(2), :gems)
       stages << stage
       raise "#{stage} failed" if stage == failing
-      if stage == :build || stage == :copy
-        source = variables["PICORUBY"]
-        write(File.join(root, ".picoruby/bin/picoruby"), source ? File.read(source) : "binary #{@number = @number.to_i + 1}", 0o755)
+      case stage
+      when :plugin then installing&.call
+      when :build
+        @number = @number.to_i + 1
+        Runtime::PROGRAMS.each { write(File.join(root, "picoruby/.bundle/picoruby/src/build/host/bin", it), "#{it} #{@number}", 0o755) }
+      when :install
+        write(File.join(root, ".picoruby/bin/picoruby"), File.read(variables.fetch("PICORUBY")), 0o755)
       end
     end
     Runtime.new(root, environment: environment, output: StringIO.new, runner: runner).prepare
     stages - [:plugin]
   end
 
-  def binary(root = @root) = File.read(File.join(root, ".picoruby/bin/picoruby"))
+  def programs(root = @root) = Runtime::PROGRAMS.map { File.read(File.join(root, ".picoruby/bin", it)) }
 
   test "入力が同じなら何もしない" do
-    assert_equal([:build, :gems], prepare)
+    assert_equal([:build, :install, :gems], prepare)
     assert_equal([], prepare)
   end
 
@@ -64,15 +68,15 @@ class RuntimeTest < Test::Unit::TestCase
     time = File.mtime(path) - 3600
     File.write(path, "second")
     File.utime(time, time, path)
-    assert_equal([:build, :gems], prepare)
-    assert_equal("binary 2", binary)
+    assert_equal([:build, :install, :gems], prepare)
+    assert_equal(["picoruby 2", "mrbc 2"], programs)
   end
 
   %w[picoruby/Gemfile picoruby/Gemfile.lock picoruby/runtime.rb].each do |file|
     test "#{file}が変わればbuildする" do
       prepare
       write(File.join(@root, file), "second")
-      assert_equal([:build, :gems], prepare)
+      assert_equal([:build, :install, :gems], prepare)
     end
   end
 
@@ -87,15 +91,33 @@ class RuntimeTest < Test::Unit::TestCase
   test "同じpathのcompilerの版が変わればbuildする" do
     prepare
     write(@compiler, "#!/bin/sh\necho mycc 2\n", 0o755)
-    assert_equal([:build, :gems], prepare)
+    assert_equal([:build, :install, :gems], prepare)
   end
 
   Runtime::BUILD_ENVIRONMENT.each do |name|
     test "#{name}が変わればbuildする" do
       prepare
       value = name == "CC" ? "#{@compiler} -m64" : "/changed"
-      assert_equal([:build, :gems], prepare(environment: @environment.merge(name => value)))
+      assert_equal([:build, :install, :gems], prepare(environment: @environment.merge(name => value)))
     end
+  end
+
+  %w[openssl libffi].each do |library|
+    test "#{library}の版が変わればbuildする" do
+      tool = File.join(@base, "tools/pkg-config")
+      write(tool, "#!/bin/sh\necho 1\n", 0o755)
+      environment = @environment.merge("PATH" => "#{File.dirname(tool)}:#{ENV["PATH"]}")
+      prepare(environment: environment)
+      write(tool, "#!/bin/sh\ncase \"$*\" in *#{library}) echo 2 ;; *) echo 1 ;; esac\n", 0o755)
+      assert_equal([:build, :install, :gems], prepare(environment: environment))
+    end
+  end
+
+  test "pkg-configの無いmachineでも用意できる" do
+    Dir.mkdir(File.join(@base, "empty"))
+    environment = @environment.merge("PATH" => File.join(@base, "empty"))
+    assert_equal([:build, :install, :gems], prepare(environment: environment))
+    assert_equal([], prepare(environment: environment))
   end
 
   test "Rubyの版は入力に入っている" do
@@ -106,15 +128,15 @@ class RuntimeTest < Test::Unit::TestCase
   test "同じ入力の別のrepoはcacheのbinaryを使う" do
     prepare
     other = new_root("b")
-    assert_equal([:copy, :gems], prepare(root: other))
-    assert_equal(binary, binary(other))
+    assert_equal([:install, :gems], prepare(root: other))
+    assert_equal(programs, programs(other))
   end
 
   test "入力の違う別のrepoはcacheを使わない" do
     prepare
     other = new_root("b")
     write(File.join(other, "picoruby/Gemfile.lock"), "second")
-    assert_equal([:build, :gems], prepare(root: other))
+    assert_equal([:build, :install, :gems], prepare(root: other))
   end
 
   test "元の入力に戻せば、元のbinaryに戻る" do
@@ -124,23 +146,32 @@ class RuntimeTest < Test::Unit::TestCase
     File.write(path, "second")
     prepare
     File.write(path, first)
-    assert_equal([:copy, :gems], prepare)
-    assert_equal("binary 1", binary)
+    assert_equal([:install, :gems], prepare)
+    assert_equal(["picoruby 1", "mrbc 1"], programs)
   end
 
   test "bundle installがlockを書き足しても、次は何もしない" do
-    runner = ->(_variables, *command) { File.write(File.join(@root, "picoruby/Gemfile.lock"), "platform added") if command == %w[bundle install] }
-    FileUtils.mkdir_p(File.join(@root, ".picoruby/bin"))
-    write(File.join(@root, ".picoruby/bin/picoruby"), "binary")
-    Runtime.new(@root, environment: @environment, output: StringIO.new, runner: runner).prepare
+    lock = File.join(@root, "picoruby/Gemfile.lock")
+    prepare(installing: -> { File.write(lock, "platform added") })
     assert_equal([], prepare)
   end
 
-  test "壊れたcacheは使わない" do
+  Runtime::PROGRAMS.each do |program|
+    test "cacheの#{program}が壊れていれば使わない" do
+      prepare
+      File.write(Runtime.new(@root, environment: @environment).cached(program), "broken")
+      assert_equal([:build, :install, :gems], prepare(root: new_root("b")))
+    end
+  end
+
+  test "途中で止まった後で元の入力に戻しても、作り直す" do
     prepare
-    cached = Dir.glob(File.join(@base, "cache/**/picoruby")).find { File.file?(it) }
-    File.write(cached, "broken")
-    assert_equal([:build, :gems], prepare(root: new_root("b")))
+    path = File.join(@root, "picoruby/Gemfile.lock")
+    first = File.read(path)
+    File.write(path, "second")
+    assert_raise(RuntimeError) { prepare(failing: :install) }
+    File.write(path, first)
+    assert_equal([:install], prepare)
   end
 
   test "途中で止まれば、次は続きから作る" do
@@ -149,6 +180,6 @@ class RuntimeTest < Test::Unit::TestCase
     assert_equal([:gems], prepare)
     write(File.join(@root, "picoruby/Gemfile.lock"), "second")
     assert_raise(RuntimeError) { prepare(failing: :build) }
-    assert_equal([:build, :gems], prepare)
+    assert_equal([:build, :install, :gems], prepare)
   end
 end

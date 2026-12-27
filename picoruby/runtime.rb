@@ -13,8 +13,11 @@ class Runtime
   # C の compiler と build の script が読む環境変数。
   BUILD_ENVIRONMENT = %w[
     CC CXX AR LD CFLAGS CXXFLAGS CPPFLAGS LDFLAGS CPATH C_INCLUDE_PATH LIBRARY_PATH PKG_CONFIG_PATH
-    SDKROOT MACOSX_DEPLOYMENT_TARGET PICORUBY PICORB_DEBUG PICORB_NO_LIBC_ALLOC SPINEL
+    SDKROOT MACOSX_DEPLOYMENT_TARGET PICORB_DEBUG PICORB_NO_LIBC_ALLOC SPINEL
   ].freeze
+
+  # picoruby は server を動かし、mrbc は server の code の構文を確かめる。
+  PROGRAMS = %w[picoruby mrbc].freeze
 
   attr_reader :directory
 
@@ -38,7 +41,7 @@ class Runtime
 
   def fingerprint(inputs) = Digest::SHA256.hexdigest(JSON.generate(inputs))
 
-  def cached_binary = File.join(@cache, fingerprint(build_inputs), "picoruby")
+  def cached(program) = File.join(@cache, fingerprint(build_inputs), program)
 
   private
 
@@ -46,10 +49,15 @@ class Runtime
     start("build", build_inputs)
     variables = { "BUNDLE_GEMFILE" => File.join(@root, "picoruby/Gemfile") }
     @runner.call(variables, "bundle", "install")
-    binary = usable(cached_binary)
-    @output.puts(binary ? "PicoRuby: #{binary}" : "PicoRuby: build")
-    @runner.call(binary ? variables.merge("PICORUBY" => binary) : variables, "bundle", "picoruby", "install", @directory)
-    keep(File.join(@directory, "bin/picoruby")) unless binary || @environment["PICORUBY"]
+    if PROGRAMS.all? { usable?(cached(it)) }
+      @output.puts("PicoRuby: #{File.dirname(cached("picoruby"))}")
+    else
+      @output.puts("PicoRuby: build")
+      @runner.call(variables, "bundle", "picoruby", "build")
+      PROGRAMS.each { keep(it) }
+    end
+    @runner.call(variables.merge("PICORUBY" => cached("picoruby")), "bundle", "picoruby", "install", @directory)
+    FileUtils.cp(cached("mrbc"), File.join(@directory, "bin/mrbc"), preserve: true)
     finish("build", build_inputs)
   end
 
@@ -80,17 +88,17 @@ class Runtime
 
   def record(name) = File.join(@directory, "#{name}.json")
 
-  def keep(binary)
-    directory = File.dirname(cached_binary)
-    FileUtils.mkdir_p(directory)
-    temporary = "#{cached_binary}.#{Process.pid}"
-    FileUtils.cp(binary, temporary, preserve: true)
-    File.write("#{cached_binary}.sha256", Digest::SHA256.file(temporary).hexdigest)
-    File.rename(temporary, cached_binary)
+  def keep(program)
+    path = cached(program)
+    FileUtils.mkdir_p(File.dirname(path))
+    temporary = "#{path}.#{Process.pid}"
+    FileUtils.cp(File.join(@root, "picoruby/.bundle/picoruby/src/build/host/bin", program), temporary, preserve: true)
+    File.write("#{path}.sha256", Digest::SHA256.file(temporary).hexdigest)
+    File.rename(temporary, path)
   end
 
-  def usable(binary)
-    binary if File.file?(binary) && File.file?("#{binary}.sha256") && Digest::SHA256.file(binary).hexdigest == File.read("#{binary}.sha256")
+  def usable?(path)
+    File.file?(path) && File.file?("#{path}.sha256") && Digest::SHA256.file(path).hexdigest == File.read("#{path}.sha256")
   end
 
   def tools

@@ -1,22 +1,8 @@
 {
-  "initialize": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
   "session": {
     "output": [
       "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":\"list-1\",\"result\":{\"tools\":[{\"name\":\"permanent_memory_search\",\"description\":\"【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。\\n以下のフレーズで発動: \\\"永続記憶\\\", \\\"permanent-memory\\\", \\\"permanentmemory\\\", \\\"permanent memory\\\".\\n返り値: JSON 配列。各要素に number（更新操作の参照用）・name・body_md・updated_at を含む。\\nユーザーへの表示: body_md の内容のみを \\\"---\\\" で区切って全文表示すること。\\nnumber・name・updated_at 等のメタデータはユーザーに表示しない。\\n\",\"inputSchema\":{\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"絞り込みキーワード（省略可。省略時は全件）\"}},\"type\":\"object\"}},{\"name\":\"permanent_memory_create\",\"description\":\"【永続記憶】esa bist チームに永続記憶ポストを新規作成する。\\n以下のフレーズで発動: \\\"永続記憶に保存\\\", \\\"permanent-memory に保存\\\", \\\"permanent memory save\\\".\\nタイトル形式: \\\"[キーワード1][キーワード2] 内容の概要\\\"（180文字以内）。\\n実行前にタイトルと本文をユーザーに確認すること。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"title\":{\"type\":\"string\",\"description\":\"タイトル（[キーワード] 形式、180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"本文（Markdown）\"},\"extra_tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"追加タグ（省略可）\"}},\"required\":[\"title\",\"body_md\"],\"type\":\"object\"}},{\"name\":\"permanent_memory_update\",\"description\":\"【永続記憶】esa bist チームの永続記憶ポストを更新する。\\n以下のフレーズで発動: \\\"永続記憶を更新\\\", \\\"permanent-memory を更新\\\", \\\"permanent memory update\\\".\\n内部で現在の本文を取得して競合検知を行う（originalRevision）。\\n永続タグは自動的に維持される。\\n実行前に変更内容をユーザーに確認すること。\\npost_number は permanent_memory_search の返り値の number を使う。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"post_number\":{\"type\":\"integer\",\"description\":\"更新対象のポスト番号（searchの返り値のnumber）\"},\"title\":{\"type\":\"string\",\"description\":\"新しいタイトル（180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"新しい本文（Markdown）\"}},\"required\":[\"post_number\",\"title\",\"body_md\"],\"type\":\"object\"}}]}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":\"list-1\",\"result\":{\"tools\":[{\"name\":\"permanent_memory_search\",\"description\":\"【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。\\n以下のフレーズで発動: \\\"永続記憶\\\", \\\"permanent-memory\\\", \\\"permanentmemory\\\", \\\"permanent memory\\\".\\n返り値: JSON 配列。各要素に number（更新操作の参照用）・name・body_md・updated_at を含む。\\nユーザーへの表示: body_md の内容のみを \\\"---\\\" で区切って全文表示すること。\\nnumber・name・updated_at 等のメタデータはユーザーに表示しない。\\n\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"絞り込みキーワード（省略可。省略時は全件）\"}},\"type\":\"object\"}},{\"name\":\"permanent_memory_create\",\"description\":\"【永続記憶】esa bist チームに永続記憶ポストを新規作成する。\\n以下のフレーズで発動: \\\"永続記憶に保存\\\", \\\"permanent-memory に保存\\\", \\\"permanent memory save\\\".\\nタイトル形式: \\\"[キーワード1][キーワード2] 内容の概要\\\"（180文字以内）。\\n実行前にタイトルと本文をユーザーに確認すること。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"title\":{\"type\":\"string\",\"description\":\"タイトル（[キーワード] 形式、180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"本文（Markdown）\"},\"extra_tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"追加タグ（省略可）\"}},\"required\":[\"title\",\"body_md\"],\"type\":\"object\"}},{\"name\":\"permanent_memory_update\",\"description\":\"【永続記憶】esa bist チームの永続記憶ポストを更新する。\\n以下のフレーズで発動: \\\"永続記憶を更新\\\", \\\"permanent-memory を更新\\\", \\\"permanent memory update\\\".\\n内部で現在の本文を取得して競合検知を行う（originalRevision）。\\n永続タグは自動的に維持される。\\n実行前に変更内容をユーザーに確認すること。\\npost_number は permanent_memory_search の返り値の number を使う。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"properties\":{\"post_number\":{\"type\":\"integer\",\"description\":\"更新対象のポスト番号（searchの返り値のnumber）\"},\"title\":{\"type\":\"string\",\"description\":\"新しいタイトル（180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"新しい本文（Markdown）\"}},\"required\":[\"post_number\",\"title\",\"body_md\"],\"type\":\"object\"}}]}}",
       "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{}}",
       "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"number\\\": 12,\\n    \\\"name\\\": \\\"[esa][記憶] 概要\\\",\\n    \\\"body_md\\\": \\\"# 見出し\\\\n\\\\n- \\\\\\\"引用\\\\\\\" と \\\\\\\\ と\\\\tタブ\\\\n- 絵文字 🧠\\\\n- </script> & <b>\\\\n\\\",\\n    \\\"updated_at\\\": \\\"2026-03-01T12:34:56+09:00\\\"\\n  }\\n]\"}],\"isError\":false}}"
     ],
@@ -32,223 +18,6 @@
         "body": null
       }
     ]
-  },
-  "tools/list": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[{\"name\":\"permanent_memory_search\",\"description\":\"【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。\\n以下のフレーズで発動: \\\"永続記憶\\\", \\\"permanent-memory\\\", \\\"permanentmemory\\\", \\\"permanent memory\\\".\\n返り値: JSON 配列。各要素に number（更新操作の参照用）・name・body_md・updated_at を含む。\\nユーザーへの表示: body_md の内容のみを \\\"---\\\" で区切って全文表示すること。\\nnumber・name・updated_at 等のメタデータはユーザーに表示しない。\\n\",\"inputSchema\":{\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"絞り込みキーワード（省略可。省略時は全件）\"}},\"type\":\"object\"}},{\"name\":\"permanent_memory_create\",\"description\":\"【永続記憶】esa bist チームに永続記憶ポストを新規作成する。\\n以下のフレーズで発動: \\\"永続記憶に保存\\\", \\\"permanent-memory に保存\\\", \\\"permanent memory save\\\".\\nタイトル形式: \\\"[キーワード1][キーワード2] 内容の概要\\\"（180文字以内）。\\n実行前にタイトルと本文をユーザーに確認すること。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"title\":{\"type\":\"string\",\"description\":\"タイトル（[キーワード] 形式、180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"本文（Markdown）\"},\"extra_tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"追加タグ（省略可）\"}},\"required\":[\"title\",\"body_md\"],\"type\":\"object\"}},{\"name\":\"permanent_memory_update\",\"description\":\"【永続記憶】esa bist チームの永続記憶ポストを更新する。\\n以下のフレーズで発動: \\\"永続記憶を更新\\\", \\\"permanent-memory を更新\\\", \\\"permanent memory update\\\".\\n内部で現在の本文を取得して競合検知を行う（originalRevision）。\\n永続タグは自動的に維持される。\\n実行前に変更内容をユーザーに確認すること。\\npost_number は permanent_memory_search の返り値の number を使う。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"post_number\":{\"type\":\"integer\",\"description\":\"更新対象のポスト番号（searchの返り値のnumber）\"},\"title\":{\"type\":\"string\",\"description\":\"新しいタイトル（180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"新しい本文（Markdown）\"}},\"required\":[\"post_number\",\"title\",\"body_md\"],\"type\":\"object\"}}]}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[{\"name\":\"permanent_memory_search\",\"description\":\"【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。\\n以下のフレーズで発動: \\\"永続記憶\\\", \\\"permanent-memory\\\", \\\"permanentmemory\\\", \\\"permanent memory\\\".\\n返り値: JSON 配列。各要素に number（更新操作の参照用）・name・body_md・updated_at を含む。\\nユーザーへの表示: body_md の内容のみを \\\"---\\\" で区切って全文表示すること。\\nnumber・name・updated_at 等のメタデータはユーザーに表示しない。\\n\",\"inputSchema\":{\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"絞り込みキーワード（省略可。省略時は全件）\"}},\"type\":\"object\"}},{\"name\":\"permanent_memory_create\",\"description\":\"【永続記憶】esa bist チームに永続記憶ポストを新規作成する。\\n以下のフレーズで発動: \\\"永続記憶に保存\\\", \\\"permanent-memory に保存\\\", \\\"permanent memory save\\\".\\nタイトル形式: \\\"[キーワード1][キーワード2] 内容の概要\\\"（180文字以内）。\\n実行前にタイトルと本文をユーザーに確認すること。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"title\":{\"type\":\"string\",\"description\":\"タイトル（[キーワード] 形式、180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"本文（Markdown）\"},\"extra_tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"追加タグ（省略可）\"}},\"required\":[\"title\",\"body_md\"],\"type\":\"object\"}},{\"name\":\"permanent_memory_update\",\"description\":\"【永続記憶】esa bist チームの永続記憶ポストを更新する。\\n以下のフレーズで発動: \\\"永続記憶を更新\\\", \\\"permanent-memory を更新\\\", \\\"permanent memory update\\\".\\n内部で現在の本文を取得して競合検知を行う（originalRevision）。\\n永続タグは自動的に維持される。\\n実行前に変更内容をユーザーに確認すること。\\npost_number は permanent_memory_search の返り値の number を使う。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"post_number\":{\"type\":\"integer\",\"description\":\"更新対象のポスト番号（searchの返り値のnumber）\"},\"title\":{\"type\":\"string\",\"description\":\"新しいタイトル（180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"新しい本文（Markdown）\"}},\"required\":[\"post_number\",\"title\",\"body_md\"],\"type\":\"object\"}}]}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[{\"name\":\"permanent_memory_search\",\"description\":\"【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。\\n以下のフレーズで発動: \\\"永続記憶\\\", \\\"permanent-memory\\\", \\\"permanentmemory\\\", \\\"permanent memory\\\".\\n返り値: JSON 配列。各要素に number（更新操作の参照用）・name・body_md・updated_at を含む。\\nユーザーへの表示: body_md の内容のみを \\\"---\\\" で区切って全文表示すること。\\nnumber・name・updated_at 等のメタデータはユーザーに表示しない。\\n\",\"inputSchema\":{\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"絞り込みキーワード（省略可。省略時は全件）\"}},\"type\":\"object\"}},{\"name\":\"permanent_memory_create\",\"description\":\"【永続記憶】esa bist チームに永続記憶ポストを新規作成する。\\n以下のフレーズで発動: \\\"永続記憶に保存\\\", \\\"permanent-memory に保存\\\", \\\"permanent memory save\\\".\\nタイトル形式: \\\"[キーワード1][キーワード2] 内容の概要\\\"（180文字以内）。\\n実行前にタイトルと本文をユーザーに確認すること。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"title\":{\"type\":\"string\",\"description\":\"タイトル（[キーワード] 形式、180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"本文（Markdown）\"},\"extra_tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"追加タグ（省略可）\"}},\"required\":[\"title\",\"body_md\"],\"type\":\"object\"}},{\"name\":\"permanent_memory_update\",\"description\":\"【永続記憶】esa bist チームの永続記憶ポストを更新する。\\n以下のフレーズで発動: \\\"永続記憶を更新\\\", \\\"permanent-memory を更新\\\", \\\"permanent memory update\\\".\\n内部で現在の本文を取得して競合検知を行う（originalRevision）。\\n永続タグは自動的に維持される。\\n実行前に変更内容をユーザーに確認すること。\\npost_number は permanent_memory_search の返り値の number を使う。\\n返り値: { number, url, name }\\n\",\"inputSchema\":{\"properties\":{\"post_number\":{\"type\":\"integer\",\"description\":\"更新対象のポスト番号（searchの返り値のnumber）\"},\"title\":{\"type\":\"string\",\"description\":\"新しいタイトル（180文字以内）\"},\"body_md\":{\"type\":\"string\",\"description\":\"新しい本文（Markdown）\"}},\"required\":[\"post_number\",\"title\",\"body_md\"],\"type\":\"object\"}}]}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "empty lists": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"prompts\":[]}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"resources\":[]}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"resourceTemplates\":[]}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "other methods": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"contents\":[]}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal error\",\"data\":\"Prompt not found p\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal error\",\"data\":\"Server does not support resources.subscribe (required for resources/subscribe)\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal error\",\"data\":\"Server does not support resources.subscribe (required for resources/unsubscribe)\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal error\",\"data\":\"Server does not support completions (required for completion/complete)\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal error\",\"data\":\"Server does not support elicitation (required for elicitation/create)\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid log level loud\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal error\",\"data\":\"Internal error handling logging/setLevel request\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"server/discover\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":null}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"notifications/cancelled\"}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "notifications": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "not JSON": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "not a request": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an array or a hash\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an array or a hash\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an array or a hash\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request is an empty array\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "ids": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":\"abc-1_X\",\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":12345678901234567890,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":-1,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must match validation pattern, or be an integer or null\"}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "versions and names": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"Ping\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"\"}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "params": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Method parameters must be an array or an object or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Method parameters must be an array or an object or null\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool : undefined method '[]' for nil\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool : no implicit conversion of Symbol into Integer\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: \"}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "batches": {
-    "output": [
-      "[{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}},{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{}}]",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "spaces": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "unknown tool": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: nothing\"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: \"}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: Permanent_memory_search\"}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "missing arguments": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title, body_md\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: body_md\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title, body_md\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: post_number, title, body_md\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title, body_md\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: post_number, title, body_md\"}],\"isError\":true}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "wrong types": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/query' of type integer did not match the following type: string in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/query' of type null did not match the following type: string in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/query' of type array did not match the following type: string in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/query' of type object did not match the following type: string in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/query' of type boolean did not match the following type: string in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/query' of type number did not match the following type: string in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/title' of type integer did not match the following type: string in schema 6aa622d1-4549-5032-aae5-262a6341fbe4, The property '#/body_md' of type integer did not match the following type: string in schema 6aa622d1-4549-5032-aae5-262a6341fbe4\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/extra_tags' of type string did not match the following type: array in schema 6aa622d1-4549-5032-aae5-262a6341fbe4\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/extra_tags/0' of type integer did not match the following type: string in schema 6aa622d1-4549-5032-aae5-262a6341fbe4, The property '#/extra_tags/2' of type null did not match the following type: string in schema 6aa622d1-4549-5032-aae5-262a6341fbe4\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/extra_tags' of type null did not match the following type: array in schema 6aa622d1-4549-5032-aae5-262a6341fbe4\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/post_number' of type string did not match the following type: integer in schema 2e7ea8cb-3ea3-560f-b2a2-aa735192b72e\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/post_number' of type number did not match the following type: integer in schema 2e7ea8cb-3ea3-560f-b2a2-aa735192b72e\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/post_number' of type null did not match the following type: integer in schema 2e7ea8cb-3ea3-560f-b2a2-aa735192b72e, The property '#/title' of type array did not match the following type: string in schema 2e7ea8cb-3ea3-560f-b2a2-aa735192b72e, The property '#/body_md' of type object did not match the following type: string in schema 2e7ea8cb-3ea3-560f-b2a2-aa735192b72e\"}],\"isError\":true}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
-  },
-  "arguments that are no object": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/' of type array did not match the following type: object in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/' of type array did not match the following type: object in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/' of type string did not match the following type: object in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/' of type integer did not match the following type: object in schema bf95eb7d-8093-5785-9728-56b193d9879a\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[]\"}],\"isError\":false}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool permanent_memory_create: undefined method 'keys' for an instance of Array\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool permanent_memory_create: undefined method 'keys' for an instance of String\"}],\"isError\":true}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": [
-      {
-        "to": "api.esa.io:443",
-        "verb": "GET",
-        "path": "/v1/teams/bist/posts?q=tag%3A%E6%B0%B8%E7%B6%9A+-in%3AArchived&sort=updated&order=desc&per_page=20",
-        "authorization": "Bearer test-token",
-        "content-type": "application/json",
-        "body": null
-      }
-    ]
-  },
-  "unknown arguments": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool permanent_memory_search: unknown keyword: :limit\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool permanent_memory_search: unknown keywords: :limit, :page\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool permanent_memory_create: unknown keyword: :wip\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Internal error calling tool permanent_memory_update: unknown keyword: :tags\"}],\"isError\":true}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": []
   },
   "search": {
     "output": [
@@ -350,23 +119,6 @@
         "to": "api.esa.io:443",
         "verb": "GET",
         "path": "/v1/teams/bist/posts?q=tag%3A%E6%B0%B8%E7%B6%9A+-in%3AArchived+%F0%9F%A7%A0%7E*.-_&sort=updated&order=desc&per_page=20",
-        "authorization": "Bearer test-token",
-        "content-type": "application/json",
-        "body": null
-      }
-    ]
-  },
-  "search with _meta": {
-    "output": [
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"number\\\": 12,\\n    \\\"name\\\": \\\"[esa][記憶] 概要\\\",\\n    \\\"body_md\\\": \\\"# 見出し\\\\n\\\\n- \\\\\\\"引用\\\\\\\" と \\\\\\\\ と\\\\tタブ\\\\n- 絵文字 🧠\\\\n- </script> & <b>\\\\n\\\",\\n    \\\"updated_at\\\": \\\"2026-03-01T12:34:56+09:00\\\"\\n  }\\n]\"}],\"isError\":false}}"
-    ],
-    "errors": "",
-    "status": 0,
-    "requests": [
-      {
-        "to": "api.esa.io:443",
-        "verb": "GET",
-        "path": "/v1/teams/bist/posts?q=tag%3A%E6%B0%B8%E7%B6%9A+-in%3AArchived&sort=updated&order=desc&per_page=20",
         "authorization": "Bearer test-token",
         "content-type": "application/json",
         "body": null
@@ -819,8 +571,7 @@
     "output": [
       "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"Not found\\\"}\"}],\"isError\":true}}",
       "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"Not found\\\"}\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"Not found\\\"}\"}],\"isError\":true}}",
-      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: The property '#/post_number' of type number did not match the following type: integer in schema 2e7ea8cb-3ea3-560f-b2a2-aa735192b72e\"}],\"isError\":true}}"
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"Not found\\\"}\"}],\"isError\":true}}"
     ],
     "errors": "",
     "status": 0,

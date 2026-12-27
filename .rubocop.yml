@@ -1,0 +1,11 @@
+# CRuby で動く code を、誤りを見つける規則 (Lint) だけで調べる。書き方の好みは決めない。
+# scripts は PicoRuby で動くので、RuboCop ではなく PicoRuby の mrbc で確かめる (Rakefile の test:compile)。
+AllCops:
+  DisabledByDefault: true
+  NewCops: disable
+  TargetRubyVersion: 4.1
+  Exclude:
+    - scripts/**/*
+
+Lint:
+  Enabled: true
