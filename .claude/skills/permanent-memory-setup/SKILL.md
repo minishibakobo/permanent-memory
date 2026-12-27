@@ -9,12 +9,16 @@ permanent-memory MCP サーバーの初期セットアップを案内する。
 
 ## 手順
 
-### 1. 依存インストール
+### 1. PicoRuby の build
+
+CRuby 4.1.0 (`.ruby-version`)、git、C compiler、OpenSSL、libffi が要る。数分かかる。
 
 ```sh
 cd /path/to/permanent-memory
-bundle install
+rake runtime
 ```
+
+macOS で OpenSSL が見つからない時は、`CFLAGS="-I$(brew --prefix openssl@3)/include" LDFLAGS="-L$(brew --prefix openssl@3)/lib"` を前に付ける。
 
 ### 2. esa API トークンを Keychain に登録
 
@@ -56,5 +60,6 @@ Claude Desktop / Claude Code で以下を試す:
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | `esa-mcp-token not found` | Keychain 未登録 | 手順2を実施 |
-| `bundle: command not found` | rbenv/bundler 未設定 | `gem install bundler` |
+| `PicoRuby is not built` | `.picoruby` が無い | 手順1を実施 |
+| `certificate verify failed` | 認証局の証明書が見つからない | `/etc/ssl/cert.pem` があるか、`SSL_CERT_FILE` の指す先を確認 |
 | ツールが Claude に表示されない | claude_desktop_config.json の構文エラーまたは再起動未実施 | JSON を確認・再起動 |

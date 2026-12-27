@@ -1,6 +1,6 @@
 # permanent-memory
 
-Ruby MCP server. esa.io `bist` チーム・tag `永続` をバックエンドとする永続記憶。
+PicoRuby で動く MCP server。esa.io `bist` チーム・tag `永続` をバックエンドとする永続記憶。
 
 ## Tools
 
@@ -18,7 +18,10 @@ Ruby MCP server. esa.io `bist` チーム・tag `永続` をバックエンドと
 ## Dev
 
 ```sh
-bundle install   # 依存: mcp gem, test-unit
+rake runtime   # CRuby 4.1.0 で PicoRuby を .picoruby に build し、gem を入れる
+rake           # 必要なら build し、test を回す
 ```
+
+server は PicoRuby の上で、公式の MCP Ruby SDK (mcp gem) を無改修で使う。`test/golden*.json` は CRuby で動かした時の応答の記録で、これと同じ物を返す。
 
 認証・設定の詳細は README.md 参照。

@@ -162,6 +162,9 @@ class PermanentMemoryUpdate < MCP::Tool
 end
 
 if __FILE__ == $0
+  # 既定の trap のままだと、PicoRuby は $stdin.gets が戻るまで signal を処理しない。
+  %w[INT TERM].each { |signal| Signal.trap(signal, "SYSTEM_DEFAULT") }
+
   server = MCP::Server.new(
     name:    "permanent-memory",
     version: "1.0.0",
