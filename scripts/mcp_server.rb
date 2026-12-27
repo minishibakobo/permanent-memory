@@ -35,15 +35,29 @@ module EsaClient
         req["Authorization"] = "Bearer #{token}"
         req["Content-Type"]  = "application/json"
         req.body = JSON.generate(body) if body
-        JSON.parse(http.request(req).body)
+        parse(http.request(req))
       end
+    end
+
+    # esa が断った時は、必ず "error" のある Hash を返す。
+    def parse(response)
+      return JSON.parse(response.body) if response.is_a?(Net::HTTPSuccess)
+
+      body = begin
+        JSON.parse(response.body)
+      rescue JSON::ParserError
+        nil
+      end
+      return body if body.is_a?(Hash) && body["error"]
+
+      { "error" => "http_#{response.code}", "message" => "esa returned HTTP #{response.code}" }
     end
   end
 end
 
 class PermanentMemorySearch < MCP::Tool
   description <<~DESC
-    【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。
+    【永続記憶】esa bist チームの永続記憶を検索する（tag:永続 -in:Archived）。更新が新しい順に20件まで返す。
     以下のフレーズで発動: "永続記憶", "permanent-memory", "permanentmemory", "permanent memory".
     返り値: JSON 配列。各要素に number（更新操作の参照用）・name・body_md・updated_at を含む。
     ユーザーへの表示: body_md の内容のみを "---" で区切って全文表示すること。
@@ -51,8 +65,9 @@ class PermanentMemorySearch < MCP::Tool
   DESC
 
   input_schema(
+    additionalProperties: false,
     properties: {
-      query: { type: "string", description: "絞り込みキーワード（省略可。省略時は全件）" }
+      query: { type: "string", description: "絞り込みキーワード（省略可。省略時は全体から）" }
     }
   )
 
@@ -65,6 +80,7 @@ class PermanentMemorySearch < MCP::Tool
         q: q, sort: "updated", order: "desc", per_page: 20
       )
       result = EsaClient.get(path)
+      return MCP::Tool::Response.new([{ type: "text", text: JSON.generate(result) }], error: true) if result["error"]
 
       posts = (result["posts"] || []).map do |p|
         { number: p["number"], name: p["name"], body_md: p["body_md"], updated_at: p["updated_at"] }
@@ -87,6 +103,7 @@ class PermanentMemoryCreate < MCP::Tool
   DESC
 
   input_schema(
+    additionalProperties: false,
     properties: {
       title:      { type: "string", description: "タイトル（[キーワード] 形式、180文字以内）" },
       body_md:    { type: "string", description: "本文（Markdown）" },
@@ -124,6 +141,7 @@ class PermanentMemoryUpdate < MCP::Tool
   DESC
 
   input_schema(
+    additionalProperties: false,
     properties: {
       post_number: { type: "integer", description: "更新対象のポスト番号（searchの返り値のnumber）" },
       title:       { type: "string",  description: "新しいタイトル（180文字以内）" },
@@ -134,6 +152,7 @@ class PermanentMemoryUpdate < MCP::Tool
 
   class << self
     def call(post_number:, title:, body_md:, server_context:)
+      post_number = post_number.to_i # JSON の 12.0 も整数として届く
       current = EsaClient.get("/teams/#{EsaClient::TEAM}/posts/#{post_number}")
       return MCP::Tool::Response.new([{ type: "text", text: JSON.generate(current) }], error: true) if current["error"]
 

@@ -23,9 +23,10 @@ macOS で OpenSSL が見つからない時は、`CFLAGS="-I$(brew --prefix opens
 ### 2. esa API トークンを Keychain に登録
 
 ```sh
-security add-generic-password -s 'esa-mcp-token' -a "$USER" -w '<your-esa-token>'
+security add-generic-password -s 'esa-mcp-token' -a "$USER" -w
 ```
 
+- 実行すると token を聞かれる。command に書くと shell の履歴に残るので、書かない
 - トークンは esa.io の設定画面（Personal access tokens）で発行
 - 登録済み確認: `security find-generic-password -s 'esa-mcp-token' -w`
 

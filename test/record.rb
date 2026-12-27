@@ -3,8 +3,12 @@
 #   ruby test/record.rb sdk bundle exec ruby scripts/mcp_server.rb      # golden_sdk.json
 #   ruby test/record.rb server bundle exec ruby scripts/mcp_server.rb   # golden_server.json
 #
-# golden_server.json の中身は、PicoRuby に置き換える前の server (commit f2e825d、mcp 0.10.0) の応答とも同じ。
-# 違うのは、mcp 1.15.0 が tools/list の inputSchema に足す $schema だけ。
+# 記録し直した時は、git diff で、変えたかった応答だけが変わったことを見る。
+#
+# PicoRuby に置き換える前の server (commit f2e825d、mcp 0.10.0) と違うのは次だけ。
+# - tools/list: mcp 1.15.0 が足す $schema、additionalProperties、検索の件数の説明
+# - 検索も、esa に断られたら error を返す
+# - esa の応答が失敗で、本文に error が無い時は、HTTP の status を error にする
 require_relative "support/conversation"
 require_relative "support/fake_esa"
 require_relative "support/sdk_cases"
