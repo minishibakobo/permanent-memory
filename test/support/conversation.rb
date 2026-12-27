@@ -8,12 +8,15 @@ module Conversation
   TOKEN = "test-token".freeze
   LONG = 4_000
 
+  # bundle exec の RUBYOPT などを server に渡さない。
+  CLEAN = %w[RUBYOPT RUBYLIB GEM_HOME GEM_PATH BUNDLE_GEMFILE BUNDLE_BIN_PATH BUNDLER_VERSION BUNDLER_SETUP].to_h { [it, nil] }.freeze
+
   module_function
 
   def run(command, lines, esa, environment: {})
     input = lines.map { |line| "#{line.is_a?(String) ? line : JSON.generate(line)}\n".b }.join
     output, errors, status = Timeout.timeout(60) do
-      Open3.capture3({ "ESA_ACCESS_TOKEN" => TOKEN }.merge(esa.environment, environment), *command, stdin_data: input, binmode: true)
+      Open3.capture3({ **CLEAN, "ESA_ACCESS_TOKEN" => TOKEN }.merge(esa.environment, environment), *command, stdin_data: input, binmode: true)
     end
     shorten("output" => output.force_encoding("UTF-8").lines(chomp: true), "errors" => errors.force_encoding("UTF-8"), "status" => status.exitstatus, "requests" => esa.requests)
   end

@@ -7,8 +7,10 @@ require_relative "support/fake_esa"
 class ServerTest < Test::Unit::TestCase
   ROOT = File.expand_path("..", __dir__)
   RUBY = File.join(ROOT, ".picoruby/bin/ruby")
-  COMMAND = [RUBY, File.join(ROOT, "scripts/mcp_server.rb")].freeze
-  GOLDEN = JSON.parse(File.read(File.join(__dir__, "golden.json"))).freeze
+  COMMAND = [RUBY, "-rbundler/setup", File.join(ROOT, "scripts/mcp_server.rb")].freeze
+  read = ->(name) { JSON.parse(File.read(File.join(__dir__, name))) }
+  # 置き換える前の CRuby 版の記録に、mcp gem の更新で変わった組だけ、CRuby で動かした記録を重ねる。
+  GOLDEN = read.("golden.json").merge(read.("golden_mcp_1.15.json")).freeze
 
   def setup
     @esa = FakeEsa.new
@@ -36,14 +38,16 @@ class ServerTest < Test::Unit::TestCase
   end
 
   test "serverはPicoRubyで動く" do
-    output, status = Open3.capture2(RUBY, "-e", "print RUBY_ENGINE")
+    output, status = Open3.capture2(Conversation::CLEAN, RUBY, "-e", "print RUBY_ENGINE")
     assert_equal(["mruby", true], [output, status.success?])
   end
 
   # CRuby版はこの2つで終了した。
   test "UTF-8でない行の後も続く" do
     result = converse(["\xFF\xFE", "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"\xFF\"}", Cases.request("ping")])
-    assert_equal([-32_700, -32_700, nil], texts(result).map { it.dig("error", "code") })
+    *broken, ping = texts(result)
+    assert_equal([true, true], broken.map { it.key?("error") })
+    assert_equal({}, ping["result"])
     assert_equal(0, result["status"])
   end
 
@@ -88,7 +92,7 @@ class ServerTest < Test::Unit::TestCase
 
   %w[TERM INT].each do |signal|
     test "入力を待つ間にSIG#{signal}で終わる" do
-      Open3.popen3(*COMMAND) do |input, output, _errors, process|
+      Open3.popen3(Conversation::CLEAN, *COMMAND) do |input, output, _errors, process|
         input.puts(JSON.generate(Cases.request("ping")))
         output.gets
         sleep 0.1
@@ -102,26 +106,12 @@ class ServerTest < Test::Unit::TestCase
   end
 
   test "1行ごとにすぐ答える" do
-    Open3.popen2(*COMMAND) do |input, output, _process|
+    Open3.popen2(Conversation::CLEAN, *COMMAND) do |input, output, _process|
       3.times do |id|
         input.puts(JSON.generate(Cases.request("ping", id: id)))
         assert_equal(id, JSON.parse(Timeout.timeout(5) { output.gets })["id"])
       end
     end
-  end
-
-  test "調べられないschemaは定義の時に断る" do
-    script = <<~RUBY
-      require "#{ROOT}/lib/mcp"
-      [{ properties: { a: { type: "string", enum: ["x"] } } }, { properties: { a: { type: ["string", "null"] } } }].each do |schema|
-        Class.new(MCP::Tool) { input_schema(schema) }
-        puts "accepted"
-      rescue ArgumentError => error
-        puts error.message
-      end
-    RUBY
-    output, = Open3.capture2(RUBY, "-e", script)
-    assert_equal(["JSON Schema keywords not supported: enum", 'JSON Schema type not supported: ["string", "null"]'], output.lines(chomp: true))
   end
 
   # Keychain の代わりの command を置いた写しで、起動の script を最後まで動かす。

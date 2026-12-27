@@ -8,7 +8,7 @@ PicoRuby で動く MCP server。esa.io `bist` チーム・tag `永続` をバッ
 - `permanent_memory_create` — 新規作成（タグ `永続` 自動付与）
 - `permanent_memory_update` — 更新（revision 競合検知あり）
 
-実装: `scripts/mcp_server.rb` (tool)、`lib/mcp.rb` (stdio の MCP。esa に依存しない)
+実装: `scripts/mcp_server.rb`
 
 ## Skills（Claude Code のみ）
 
@@ -18,10 +18,10 @@ PicoRuby で動く MCP server。esa.io `bist` チーム・tag `永続` をバッ
 ## Dev
 
 ```sh
-bundle install      # CRuby 4.1.0。PicoRuby の build と test に使う
-bundle exec rake    # .picoruby が無ければ build し、test を回す
+rake runtime   # CRuby 4.1.0 で PicoRuby を .picoruby に build し、gem を入れる
+rake           # 必要なら build し、test を回す
 ```
 
-server は PicoRuby だけで動き、gem を使わない。`test/golden.json` は CRuby 版の応答の記録で、これと同じ物を返す。
+server は PicoRuby の上で、公式の MCP Ruby SDK (mcp gem) を無改修で使う。`test/golden*.json` は CRuby で動かした時の応答の記録で、これと同じ物を返す。
 
 認証・設定の詳細は README.md 参照。

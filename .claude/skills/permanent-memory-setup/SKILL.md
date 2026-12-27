@@ -15,8 +15,7 @@ CRuby 4.1.0 (`.ruby-version`)、git、C compiler、OpenSSL、libffi が要る。
 
 ```sh
 cd /path/to/permanent-memory
-bundle install
-bundle exec rake runtime
+rake runtime
 ```
 
 macOS で OpenSSL が見つからない時は、`CFLAGS="-I$(brew --prefix openssl@3)/include" LDFLAGS="-L$(brew --prefix openssl@3)/lib"` を前に付ける。
