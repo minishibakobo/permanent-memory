@@ -9,7 +9,7 @@ class ServerTest < ServerTestCase
 
   test "localeの無い環境でも同じ" do
     lines, replies = ServerCases.all.fetch("search queries")
-    expected = JSON.parse(File.read(File.join(__dir__, "golden_server.json"))).fetch("search queries")
+    expected = self.class.read_golden("golden_server.json").fetch("search queries")
     assert_equal(expected, converse(lines, replies, environment: { "LANG" => nil, "LC_ALL" => "C", "LC_CTYPE" => nil }))
   end
 

@@ -117,9 +117,10 @@ class Runtime
     [command, path, capture(*command.split, "--version")]
   end
 
+  # 文面が言語の設定で変わらないよう、locale を決めて聞く。
   def capture(*command)
-    output, = Open3.capture2e(@environment.slice("PATH", *BUILD_ENVIRONMENT), *command)
-    output
+    output, = Open3.capture2e({ **@environment.slice("PATH", *BUILD_ENVIRONMENT), "LC_ALL" => "C" }, *command)
+    output.force_encoding("UTF-8").scrub
   rescue Errno::ENOENT
     nil
   end

@@ -120,6 +120,16 @@ class RuntimeTest < Test::Unit::TestCase
     assert_equal([], prepare(environment: environment))
   end
 
+  test "言語の設定が違っても作り直さない" do
+    write(@compiler, "#!/bin/sh\necho \"mycc 1 ${LC_ALL:-$LANG}\"\n", 0o755)
+    prepare
+    before = ENV["LANG"], ENV["LC_ALL"]
+    ENV["LANG"] = ENV["LC_ALL"] = "ja_JP.UTF-8"
+    assert_equal([], prepare)
+  ensure
+    ENV["LANG"], ENV["LC_ALL"] = before if before
+  end
+
   test "Rubyの版は入力に入っている" do
     inputs = Runtime.new(@root, environment: @environment).build_inputs
     assert_equal([RUBY_DESCRIPTION, RbConfig::CONFIG["prefix"]], inputs["ruby"])

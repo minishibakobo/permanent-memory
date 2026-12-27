@@ -15,7 +15,7 @@ class StartTest < ServerTestCase
       stand_in = File.join(directory, "security")
       File.write(stand_in, "#!/bin/sh\n#{security}\n", perm: 0o755)
       script = File.join(directory, "scripts/start_mcp.sh")
-      File.write(script, File.read(File.join(ROOT, "scripts/start_mcp.sh")).gsub("/usr/bin/security", stand_in))
+      File.write(script, File.read(File.join(ROOT, "scripts/start_mcp.sh"), encoding: "UTF-8").gsub("/usr/bin/security", stand_in))
       @esa.script(replies)
       Conversation.run(["/bin/bash", script], lines, @esa, environment: { "ESA_ACCESS_TOKEN" => nil }, directory: "/")
     end
