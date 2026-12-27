@@ -1,19 +1,21 @@
-RUNTIME = ".picoruby/bin/ruby".freeze
-BUILD = { "BUNDLE_GEMFILE" => File.expand_path("picoruby/Gemfile", __dir__) }.freeze
+require_relative "picoruby/runtime"
 
-file RUNTIME => FileList["picoruby/Gemfile*", "Gemfile*"] do
-  sh BUILD, "bundle", "install"
-  sh BUILD, "bundle", "picoruby", "install", File.expand_path(".picoruby", __dir__)
-  # .picoruby/bin/bundle は PATH の ruby で動くので、PicoRuby を名指しする。
-  sh RUNTIME, ".picoruby/bin/bundle", "install"
+desc "PicoRuby と gem を .picoruby に用意する (入力が変わった時だけ作る)"
+task :runtime do
+  Runtime.new(__dir__).prepare
 end
 
-desc "PicoRuby を .picoruby に build し、gem を入れる"
-task runtime: RUNTIME
+namespace :test do
+  task :runtime do
+    ruby "test/runtime_test.rb", "--parallel=thread"
+  end
 
-desc "PicoRuby 版の server を調べる"
-task test: :runtime do
-  ruby "test/server_test.rb"
+  task server: "^runtime" do
+    ruby "test/server_test.rb", "--parallel=thread"
+  end
 end
+
+desc "server と、その用意の仕方を並べて調べる"
+multitask test: %w[test:runtime test:server]
 
 task default: :test

@@ -18,8 +18,8 @@ PicoRuby で動く MCP server。esa.io `bist` チーム・tag `永続` をバッ
 ## Dev
 
 ```sh
-rake runtime   # CRuby 4.1.0 で PicoRuby を .picoruby に build し、gem を入れる
-rake           # 必要なら build し、test を回す
+rake runtime   # CRuby 4.1.0 で PicoRuby と gem を .picoruby に用意する
+rake           # 入力が変わっていれば用意し直し、test を並べて回す
 ```
 
 server は PicoRuby の上で、公式の MCP Ruby SDK (mcp gem) を無改修で使う。`test/golden*.json` は CRuby で動かした時の応答の記録で、これと同じ物を返す。
