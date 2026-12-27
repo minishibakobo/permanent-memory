@@ -1,35 +1,33 @@
+GIT
+  remote: https://github.com/minishibakobo/picoruby-bundler
+  revision: be1a543578efe909903e89643dc4664f437cbef3
+  ref: be1a543
+  specs:
+    bundler-picoruby (0.1.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.8.9)
-      public_suffix (>= 2.0.2, < 8.0)
-    bigdecimal (4.1.0)
-    json-schema (6.2.0)
-      addressable (~> 2.8)
-      bigdecimal (>= 3.1, < 5)
-    mcp (0.10.0)
-      json-schema (>= 4.1)
-    power_assert (3.0.1)
-    public_suffix (7.0.5)
-    test-unit (3.7.7)
+    power_assert (3.1.1)
+    rake (13.4.2)
+    test-unit (3.8.0)
       power_assert
 
 PLATFORMS
-  arm64-darwin-24
+  arm64-darwin
   ruby
+  x86_64-linux
 
 DEPENDENCIES
-  mcp (= 0.10.0)
+  bundler-picoruby!
+  rake
   test-unit
 
 CHECKSUMS
-  addressable (2.8.9) sha256=cc154fcbe689711808a43601dee7b980238ce54368d23e127421753e46895485
-  bigdecimal (4.1.0) sha256=6dc07767aa3dc456ccd48e7ae70a07b474e9afd7c5bc576f80bd6da5c8dd6cae
-  json-schema (6.2.0) sha256=e8bff46ed845a22c1ab2bd0d7eccf831c01fe23bb3920caa4c74db4306813666
-  mcp (0.10.0) sha256=09b9231eb16dff75cc7b8a95817c8acfcf4d1cab8d34f350671e43e765242b57
-  power_assert (3.0.1) sha256=8ce9876716cc74e863fcd4cdcdc52d792bd983598d1af3447083a3a9a4d34103
-  public_suffix (7.0.5) sha256=1a8bb08f1bbea19228d3bed6e5ed908d1cb4f7c2726d18bd9cadf60bc676f623
-  test-unit (3.7.7) sha256=3c89d5ff0690a16bef9946156c4624390402b9d54dfcf4ce9cbd5b06bead1e45
+  bundler-picoruby (0.1.0)
+  power_assert (3.1.1) sha256=1a3acbcc0d6a9da20d95b548841073c871729a6f0b8ce3e6c66d669187144fab
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  test-unit (3.8.0) sha256=1ceb3b2b20516084c136c22f3d560e6ed5095cf858ab71d2c5a6321112b6f082
 
 BUNDLED WITH
-  4.0.3
+  4.1.4

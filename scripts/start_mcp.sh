@@ -6,4 +6,8 @@ if [ -z "$ESA_ACCESS_TOKEN" ]; then
 fi
 export ESA_ACCESS_TOKEN
 cd "$(dirname "$0")/.."
-exec "$HOME/.rbenv/shims/bundle" exec ruby scripts/mcp_server.rb
+if [ ! -x .picoruby/bin/ruby ]; then
+  echo "ERROR: PicoRuby is not built. Run: bundle install && bundle exec rake runtime" >&2
+  exit 1
+fi
+exec .picoruby/bin/ruby scripts/mcp_server.rb
