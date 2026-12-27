@@ -1,25 +1,21 @@
-# server の応答を file に記録する。
+# server を CRuby で動かし、応答を記録する。PicoRuby 版の test がこれと比べる。
 #
-#   ruby test/record.rb <file> <server を起動する command>
+#   ruby test/record.rb sdk bundle exec ruby scripts/mcp_server.rb      # golden_sdk.json
+#   ruby test/record.rb server bundle exec ruby scripts/mcp_server.rb   # golden_server.json
 #
-# golden.json: 置き換える前の CRuby 版 (commit f2e825d の scripts/mcp_server.rb と Gemfile.lock) の記録。
-#   CRuby 4.1.0 で、json だけ 2.18.0 に固定した。json-schema 6.2.0 が json 3 で起動しないため。
-# golden_mcp_1.15.json: 今の server を CRuby 4.1.0 で動かした記録のうち、golden.json と違う組。
-#   ruby test/record.rb test/golden_mcp_1.15.json --except test/golden.json bundle exec ruby scripts/mcp_server.rb
-require_relative "support/cases"
+# golden_server.json の中身は、PicoRuby に置き換える前の server (commit f2e825d、mcp 0.10.0) の応答とも同じ。
+# 違うのは、mcp 1.15.0 が tools/list の inputSchema に足す $schema だけ。
 require_relative "support/conversation"
 require_relative "support/fake_esa"
+require_relative "support/sdk_cases"
+require_relative "support/server_cases"
 
 Encoding.default_external = Encoding::UTF_8
-file, *command = ARGV
-except = {}
-if command.first == "--except"
-  command.shift
-  except = JSON.parse(File.read(command.shift))
-end
+layer, *command = ARGV
+cases = { "sdk" => SdkCases, "server" => ServerCases }.fetch(layer).all
 esa = FakeEsa.new
-recorded = Cases.all.to_h do |name, (lines, replies)|
+golden = cases.to_h do |name, (lines, replies)|
   esa.script(replies || [])
   [name, Conversation.run(command, lines, esa)]
 end
-File.write(file, "#{JSON.pretty_generate(recorded.reject { |name, result| except[name] == result })}\n")
+File.write(File.join(__dir__, "golden_#{layer}.json"), "#{JSON.pretty_generate(golden)}\n")

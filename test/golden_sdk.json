@@ -1,0 +1,193 @@
+{
+  "handshake": {
+    "output": [
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid params\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Missing or invalid protocolVersion\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true},\"logging\":{}},\"serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Invalid Request: Server already initialized\"}}"
+    ],
+    "errors": "",
+    "status": 0,
+    "requests": []
+  },
+  "methods": {
+    "output": [
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"prompts\":[]}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"resources\":[]}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"resourceTemplates\":[]}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid cursor\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid params\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"contents\":[]}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Prompt not found p\",\"data\":\"Prompt not found p\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"Server does not support resources.subscribe (required for resources/subscribe)\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"Server does not support resources.subscribe (required for resources/unsubscribe)\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"Server does not support completions (required for completion/complete)\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"elicitation/create\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid log level loud\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid params\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"notifications/progress\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"notifications/cancelled\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"Ping\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found\",\"data\":\"\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"supportedVersions\":[\"2026-07-28\"],\"capabilities\":{\"tools\":{},\"prompts\":{},\"resources\":{},\"logging\":{}},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"permanent-memory\",\"version\":\"1.0.0\"}},\"ttlMs\":0,\"cacheScope\":\"private\",\"resultType\":\"complete\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"Method not found: ping is not part of the modern lifecycle (SEP-2575)\",\"data\":\"Method not found: ping is not part of the modern lifecycle (SEP-2575)\"}}"
+    ],
+    "errors": "",
+    "status": 0,
+    "requests": []
+  },
+  "malformed lines": {
+    "output": [
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an array or a hash\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an array or a hash\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an array or a hash\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request is an empty array\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
+      "[{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request must be an object\"}},{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}]",
+      "{\"jsonrpc\":\"2.0\",\"id\":\"abc-1_X\",\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":\"a b\",\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":\"\",\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must be a string or an integer\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must be a string or an integer\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must be a string or an integer\"}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must be a string or an integer\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":12345678901234567890,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":-1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":\"日本語\",\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Request ID must not be null\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"JSON-RPC version must be 2.0\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\",\"data\":\"Method name must be a string and not start with \\\"rpc.\\\"\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Method parameters must be an array or an object or null\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Method parameters must be an array or an object or null\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid params\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid params\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: \"}}",
+      "[{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}},{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{}}]",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}",
+      "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32700,\"message\":\"Parse error\",\"data\":\"Invalid JSON\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}"
+    ],
+    "errors": "",
+    "status": 0,
+    "requests": []
+  },
+  "arguments of tools": {
+    "output": [
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"number\\\": 12,\\n    \\\"name\\\": \\\"[esa][記憶] 概要\\\",\\n    \\\"body_md\\\": \\\"# 見出し\\\\n\\\\n- \\\\\\\"引用\\\\\\\" と \\\\\\\\ と\\\\tタブ\\\\n- 絵文字 🧠\\\\n- </script> & <b>\\\\n\\\",\\n    \\\"updated_at\\\": \\\"2026-03-01T12:34:56+09:00\\\"\\n  }\\n]\"}],\"isError\":false}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[]\"}],\"isError\":false}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[]\"}],\"isError\":false}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"no reply is left\\\"}\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"no reply is left\\\"}\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"not_found\\\",\\\"message\\\":\\\"no reply is left\\\"}\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: nothing\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: \"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Tool not found: Permanent_memory_search\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title, body_md\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: body_md\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title, body_md\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: post_number, title, body_md\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: title, body_md\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Missing required arguments: post_number, title, body_md\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/query` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/query` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/query` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/query` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/query` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/query` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/title` is not a string, value at `/body_md` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/extra_tags` is not an array\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/extra_tags/0` is not a string, value at `/extra_tags/2` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/extra_tags` is not an array\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/post_number` is not an integer\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/post_number` is not an integer\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Invalid arguments: value at `/post_number` is not an integer, value at `/title` is not a string, value at `/body_md` is not a string\"}],\"isError\":true}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}",
+      "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params\",\"data\":\"Invalid arguments: expected an object\"}}"
+    ],
+    "errors": "",
+    "status": 0,
+    "requests": [
+      {
+        "to": "api.esa.io:443",
+        "verb": "GET",
+        "path": "/v1/teams/bist/posts?q=tag%3A%E6%B0%B8%E7%B6%9A+-in%3AArchived&sort=updated&order=desc&per_page=20",
+        "authorization": "Bearer test-token",
+        "content-type": "application/json",
+        "body": null
+      },
+      {
+        "to": "api.esa.io:443",
+        "verb": "GET",
+        "path": "/v1/teams/bist/posts?q=tag%3A%E6%B0%B8%E7%B6%9A+-in%3AArchived&sort=updated&order=desc&per_page=20",
+        "authorization": "Bearer test-token",
+        "content-type": "application/json",
+        "body": null
+      },
+      {
+        "to": "api.esa.io:443",
+        "verb": "GET",
+        "path": "/v1/teams/bist/posts?q=tag%3A%E6%B0%B8%E7%B6%9A+-in%3AArchived&sort=updated&order=desc&per_page=20",
+        "authorization": "Bearer test-token",
+        "content-type": "application/json",
+        "body": null
+      },
+      {
+        "to": "api.esa.io:443",
+        "verb": "POST",
+        "path": "/v1/teams/bist/posts",
+        "authorization": "Bearer test-token",
+        "content-type": "application/json",
+        "body": {
+          "post": {
+            "name": "[a][b] 新規",
+            "body_md": "本文 \"x\"\n🧠",
+            "tags": [
+              "永続"
+            ],
+            "wip": false
+          }
+        }
+      },
+      {
+        "to": "api.esa.io:443",
+        "verb": "GET",
+        "path": "/v1/teams/bist/posts/12",
+        "authorization": "Bearer test-token",
+        "content-type": "application/json",
+        "body": null
+      },
+      {
+        "to": "api.esa.io:443",
+        "verb": "GET",
+        "path": "/v1/teams/bist/posts/12.0",
+        "authorization": "Bearer test-token",
+        "content-type": "application/json",
+        "body": null
+      }
+    ]
+  }
+}
