@@ -53,7 +53,7 @@ module SdkCases
   def arguments
     [
       tool("permanent_memory_search", {}, "_meta" => { "progressToken" => "t" }), search({ "limit" => 1 }), search({ "limit" => 1, "page" => 2 }),
-      create(NEW.merge("wip" => true)), update(CHANGE.merge("tags" => [])), update(CHANGE.merge("post_number" => 12.0)),
+      create(NEW.merge("wip" => true)), update(CHANGE.merge("tags" => [])),
       tool("nothing", {}), tool(nil, {}), tool("Permanent_memory_search", {}),
       create({}), create({ "title" => "t" }), create({ "body_md" => "b" }), create(nil), update({}), update({ "post_number" => 1 }), tool("permanent_memory_update", nil, "_meta" => { "progressToken" => 1 }),
       search({ "query" => 1 }), search({ "query" => nil }), search({ "query" => ["a"] }), search({ "query" => { "a" => 1 } }), search({ "query" => true }), search({ "query" => 1.5 }),

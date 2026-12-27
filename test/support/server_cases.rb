@@ -36,7 +36,7 @@ module ServerCases
       "create" => [[create(NEW), create(NEW.merge("extra_tags" => %w[ruby 永続 ruby])), create(NEW.merge("extra_tags" => [])), create({ "title" => "", "body_md" => "" })], Array.new(4) { done }],
       "create a long post" => [[create(NEW.merge("body_md" => LONG))], [done]],
       "create characters" => [[create(NEW.merge("body_md" => "\u2028\u2029\u0000\u0001\u007f\r\n\\u0041 </script> 𠮷 e\u0301 ｶﾞ"))], [done]],
-      "create refused" => [[create(NEW), create(NEW)], [{ "status" => 400, "json" => { "error" => "bad_request", "message" => "不正なリクエスト" } }, { "json" => {} }]]
+      "create refused" => [[create(NEW), create(NEW), create(NEW)], [{ "status" => 502, "json" => {} }, { "status" => 400, "json" => { "error" => "bad_request", "message" => "不正なリクエスト" } }, { "json" => {} }]]
     }
   end
 
@@ -47,8 +47,8 @@ module ServerCases
         { "json" => POST.merge("updated_by" => nil, "tags" => ["ruby"]) }, { "json" => POST },
         { "json" => POST.merge("updated_by" => nil, "created_by" => nil, "tags" => nil, "revision_number" => nil, "body_md" => nil) }, { "json" => POST }
       ]],
-      "update refused" => [[update(CHANGE), update(CHANGE)], [{ "status" => 404, "json" => NOT_FOUND }, { "json" => POST }, { "status" => 400, "json" => { "error" => "conflict", "message" => "競合" } }]],
-      "update numbers" => [[update(CHANGE.merge("post_number" => -1)), update(CHANGE.merge("post_number" => 0)), update(CHANGE.merge("post_number" => 99_999_999_999_999_999_999))], Array.new(3) { { "status" => 404, "json" => NOT_FOUND } }],
+      "update refused" => [[update(CHANGE), update(CHANGE), update(CHANGE)], [{ "status" => 502, "text" => "<html>" }, { "status" => 404, "json" => NOT_FOUND }, { "json" => POST }, { "status" => 400, "json" => { "error" => "conflict", "message" => "競合" } }]],
+      "update numbers" => [[update(CHANGE.merge("post_number" => 12.0)), update(CHANGE.merge("post_number" => -1)), update(CHANGE.merge("post_number" => 0)), update(CHANGE.merge("post_number" => 99_999_999_999_999_999_999))], Array.new(4) { { "status" => 404, "json" => NOT_FOUND } }],
       "update a long post" => [[update(CHANGE.merge("body_md" => LONG))], [{ "json" => POST.merge("body_md" => LONG) }, { "json" => POST }]]
     }
   end
