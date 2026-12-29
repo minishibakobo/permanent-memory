@@ -6,7 +6,7 @@ class SdkTest < ServerTestCase
   compare_with("golden_sdk.json", SdkCases.all)
 
   test "PicoRubyで動いている" do
-    output, status = Open3.capture2(Conversation::CLEAN, RUBY, "-e", "print RUBY_ENGINE")
-    assert_equal(["mruby", true], [output, status.success?])
+    output, status = Open3.capture2(Conversation::CLEAN, RUBY, "-e", "print RUBY_DESCRIPTION[/\\A\\w+/]")
+    assert_equal(["picoruby", true], [output, status.success?])
   end
 end
